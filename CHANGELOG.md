@@ -5,6 +5,16 @@ All notable changes to `mindtwo/laravel-monitoring` will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- Allow `guzzlehttp/guzzle` 8 alongside 7 (`^7.4|^8.0`). The package never touches Guzzle
+  directly — it sends snapshots through Laravel's HTTP client — so the Guzzle 7 cap only kept
+  the package out of applications that already run Guzzle 8. The requirement stays declared
+  because `illuminate/http` only started requiring Guzzle itself in 13.45.0, and
+  `Illuminate\Http\Client` needs it at runtime on every supported Laravel version.
+
 ## 1.0.0 - 2026-06-19
 
 Initial release.
