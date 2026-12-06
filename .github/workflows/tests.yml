@@ -43,6 +43,15 @@ jobs:
           "orchestra/testbench:${{ matrix.testbench }}"
           --no-interaction --no-update --dev
 
+      # Every Laravel 10.x and 11.x release now carries published advisories,
+      # which Composer >= 2.10 blocks by default — the install fails before a
+      # single test runs. Allowing them here only affects this test install;
+      # the package never constrains laravel/framework itself, and the 12.x and
+      # 13.x legs stay blocked so advisories in maintained branches still show.
+      - name: Allow the advisory-affected Laravel 10/11 releases under test
+        if: matrix.laravel == '10.*' || matrix.laravel == '11.*'
+        run: composer config policy.advisories.block false
+
       - run: composer update --prefer-stable --no-interaction --no-progress
 
       - run: vendor/bin/pest --ci
