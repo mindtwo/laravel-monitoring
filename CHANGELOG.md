@@ -5,7 +5,13 @@ All notable changes to `mindtwo/laravel-monitoring` will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.1.0 - 2026-12-06
+
+### Added
+
+- `monitoring:collectors` reports why an unsupported collector is unsupported: a `Reason` column
+  fed by `Contracts\ExplainsSupport::unsupportedReason()`, and the message of an exception thrown
+  out of `supported()` instead of a bare failure.
 
 ### Changed
 
@@ -14,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the package out of applications that already run Guzzle 8. The requirement stays declared
   because `illuminate/http` only started requiring Guzzle itself in 13.45.0, and
   `Illuminate\Http\Client` needs it at runtime on every supported Laravel version.
+- Resolve `mindtwo/base-monitoring` from Packagist instead of the monorepo path repository,
+  so a standalone install no longer depends on the sibling checkout.
 
 ## 1.0.0 - 2026-06-19
 
